@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pantry &amp; Palate — Animated Food Glossary &amp; Pantry Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6ef;
+      --surface: #ffffff;
+      --surface-2: #f4ede2;
+      --ink: #1c1917;
+      --ink-muted: #57534e;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-soft: #ffedd5;
+      --sage: #245336;
+      --sage-soft: #dcfce7;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --border: #e7dfd3;
+      --ok: #15803d;
+      --err: #b91c1c;
+      --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 14px 30px -8px rgba(28, 25, 23, 0.11);
+      --shadow-lg: 0 28px 60px -15px rgba(28, 25, 23, 0.24);
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(234, 88, 12, 0.07), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(36, 83, 54, 0.07), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes badgePulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes toastSlide {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: rgba(250, 246, 239, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px -6px rgba(194, 65, 12, 0.45);
+      transition: transform 0.25s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: rotate(-6deg) scale(1.05);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .controls {
+      display: flex;
+      flex: 1 1 380px;
+      max-width: 620px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 36px 10px 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      font-size: 0.78rem;
+    }
+
+    .clear-btn.visible {
+      display: grid;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--surface-2);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 16px -6px rgba(194, 65, 12, 0.5);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .btn-sage:hover {
+      background: #1b4029;
+    }
+
+    .cart-pill {
+      position: relative;
+      padding-right: 14px;
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-count.bump {
+      animation: badgePulse 0.36s ease;
+    }
+
+    /* Main */
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 22px 84px;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    .trust-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip:hover {
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      box-shadow: 0 6px 14px -6px rgba(28, 25, 23, 0.4);
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .toggle-label input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      animation: cardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #d6cbb9;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .logo-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover .item-logo {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .cat-pill {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .cat-pill.sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .cat-pill.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .price-tag {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-unit {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.26rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .card-title:hover {
+      color: var(--accent);
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .card-def {
+      font-size: 0.9rem;
+      color: #3f3b37;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--ink-muted);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    /* Sentinel */
+    .sentinel-area {
+      margin-top: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .status-text {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 54px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--r-lg);
+    }
+
+    /* Slide-over Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(28, 25, 23, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      animation: modalPop 0.24s ease;
+    }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      background: var(--bg);
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 6px;
+    }
+
+    .qty-btn {
+      border: none;
+      background: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 2px 5px;
+      color: var(--ink);
+    }
+
+    .purchase-box {
+      padding: 12px;
+      border-radius: var(--r-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .radio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .radio-row input {
+      accent-color: var(--accent);
+    }
+
+    .drawer-foot {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: var(--ink-muted);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin: 8px 0 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Modals (Detail + Checkout) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(28, 25, 23, 0.56);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .close-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close-abs {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+    }
+
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .pay-tab {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .pay-tab.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.14);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .security-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 12px 0;
+    }
+
+    .msg-error {
+      color: var(--err);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .receipt-box {
+      padding: 16px;
+      border-radius: var(--r-md);
+      background: var(--sage-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+      font-size: 0.88rem;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--ink);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      animation: toastSlide 0.25s ease;
+    }
+
+    @media (max-width: 600px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .card-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#" id="homeReset">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.5 3 4 6.5 4 11c0 5.5 8 10 8 10s8-4.5 8-10c0-4.5-3.5-8-8-8Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.5 11.5c1.5-2 5.5-2 7 0M12 7.5v8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Pantry &amp; Palate</div>
+          <div class="brand-sub">Infinite Food Glossary &amp; Artisanal Pantry</div>
+        </div>
+      </a>
+
+      <div class="controls">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search terms, origins, flavors, tags..."
+            autocomplete="off"
+          />
+          <button class="clear-btn" id="clearSearch" aria-label="Clear search">✕</button>
+        </div>
+
+        <button class="btn" id="randomBtn" type="button">✦ Random</button>
+
+        <button class="btn btn-primary cart-pill" id="openCartBtn" type="button">
+          🛒 Cart
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="trust-strip">
+      <div class="trust-items">
+        <span class="trust-item">ℹ️ Demo store, no real payments</span>
+        <span class="trust-item">🚚 Checkout demo (COD)</span>
+        <span class="trust-item">📦 Single Buy · Subscriptions · Gift Orders</span>
+      </div>
+      <span>Static-ready for free GitHub Pages hosting</span>
+    </div>
+
+    <div class="filter-bar">
+      <div class="chips" id="categoryChips" role="tablist" aria-label="Categories"></div>
+      <div class="meta-bar">
+        <span id="statsText">0 items</span>
+        <label class="toggle-label">
+          <input type="checkbox" id="autoInfiniteToggle" checked />
+          Infinite Scroll
+        </label>
+      </div>
+    </div>
+
+    <section class="grid" id="glossaryGrid" aria-live="polite"></section>
+
+    <div class="sentinel-area">
+      <p class="status-text" id="statusText">Scroll down for infinite entries.</p>
+      <button class="btn" id="loadMoreBtn" type="button">Load More Entries (+24)</button>
+      <div id="scrollSentinel" style="height: 14px; width: 100%;"></div>
+    </div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2>Your Pantry Cart</h2>
+        <button class="close-icon" id="closeCartBtn" aria-label="Close cart">✕</button>
+      </div>
+
+      <div class="drawer-body" id="cartBody"></div>
+
+      <div class="drawer-foot" id="cartFoot">
+        <div class="purchase-box" style="margin-bottom: 12px;">
+          <strong style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted);">
+            Purchase Option
+          </strong>
+          <label class="radio-row">
+            <span>
+              <input type="radio" name="purchaseMode" value="one-time" checked />
+              <strong>One-Time Purchase</strong>
+            </span>
+            <span>Standard</span>
+          </label>
+          <label class="radio-row">
+            <span>
+              <input type="radio" name="purchaseMode" value="subscription" />
+              <strong>Monthly Pantry Refill</strong>
+            </span>
+            <span style="color: var(--sage); font-weight: 700;">Save 10%</span>
+          </label>
+          <label class="radio-row">
+            <span>
+              <input type="radio" name="purchaseMode" value="gift" />
+              <strong>Send as Gift</strong>
+            </span>
+            <span>Gift Note</span>
+          </label>
+        </div>
+
+        <div class="summary-line"><span>Subtotal</span><span id="subTotalText">₹0.00</span></div>
+        <div class="summary-line"><span>Plan Adjustment / Est. Tax</span><span id="adjText">₹0.00</span></div>
+        <div class="summary-total"><span>Total Due</span><span id="grandTotalText">₹0.00</span></div>
+
+        <div class="two-col">
+          <button class="btn btn-sm" id="clearCartBtn" type="button">Clear Cart</button>
+          <button class="btn btn-primary btn-sm" id="openCheckoutBtn" type="button">Demo checkout →</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Term Detail Modal -->
+  <div class="modal-backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal">
+      <button class="close-icon modal-close-abs" id="closeDetailBtn" aria-label="Close details">✕</button>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="item-logo" id="detailLogo" style="width: 52px; height: 52px;"></div>
+        <div>
+          <span class="cat-pill" id="detailCat"></span>
+          <div class="card-meta" id="detailId"></div>
+        </div>
+      </div>
+      <h2 id="detailTitle" style="font-family: var(--font-display); font-size: 1.75rem; margin-top: 12px;"></h2>
+      <div class="card-meta" id="detailPhonetic"></div>
+      <p id="detailDef" style="margin-top: 12px; font-size: 0.96rem;"></p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 16px 0; padding: 14px; background: var(--surface-2); border-radius: var(--r-sm); font-size: 0.85rem;">
+        <div><strong>Origin</strong><div id="detailOrigin"></div></div>
+        <div><strong>Flavor / Action</strong><div id="detailFlavor"></div></div>
+        <div><strong>Pairings</strong><div id="detailPairings"></div></div>
+        <div><strong>Unit Price</strong><div id="detailPrice" style="font-weight: 700;"></div></div>
+      </div>
+
+      <p id="detailNote" style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 14px;"></p>
+      <div class="tags" id="detailTags" style="margin-bottom: 18px;"></div>
+
+      <div class="two-col">
+        <button class="btn" id="detailAddBtn" type="button">+ Add to Cart</button>
+        <button class="btn btn-sage" id="detailBuyNowBtn" type="button">⚡ Instant Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secure Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutBackdrop" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal">
+      <button class="close-icon modal-close-abs" id="closeCheckoutBtn" aria-label="Close checkout">✕</button>
+      <h2 id="checkoutTitle" style="font-family: var(--font-display); font-size: 1.65rem;">Demo Checkout</h2>
+      <p style="font-size: 0.85rem; color: var(--ink-muted);" id="checkoutSummaryLine"></p>
+
+      <div class="security-banner"><span>ℹ️</span><span>Demo checkout: no payment is taken and no order is sent.</span></div>
+
+      
+
+      <form id="checkoutForm" novalidate>
+        <div class="two-col">
+          <div class="field">
+            <label for="custName">Full Name *</label>
+            <input id="custName" type="text" placeholder="Aarav Sharma" required />
+          </div>
+          <div class="field">
+            <label for="custEmail">Email for Receipt *</label>
+            <input id="custEmail" type="email" placeholder="aarav@example.com" required />
+          </div>
+        </div>
+
+        <div class="field" id="giftNoteField" style="display: none;">
+          <label for="giftMessage">Gift Message</label>
+          <input id="giftMessage" type="text" placeholder="Happy cooking! Enjoy these pantry picks." />
+        </div>
+
+        <!-- Method: COD -->
+        <div id="panel-cod">
+          <div class="field">
+            <label for="codAddress">Delivery Address *</label>
+            <input id="codAddress" type="text" placeholder="House/Flat no., Street, City, PIN" />
+          </div>
+        </div>
+
+        <p class="msg-error" id="checkoutError"></p>
+        <button class="btn btn-primary" style="width: 100%; padding: 12px;" type="submit" id="paySubmitBtn">
+          Place demo order
+        </button>
+      </form>
+
+      <div id="receiptContainer" style="display: none; margin-top: 14px;"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script>
+    // Apna WhatsApp number yahan likhein, 91 ke saath. Jaise "91XXXXXXXXXX"
+    const WHATSAPP = "";
+    if (WHATSAPP) {
+      document.querySelector('.security-banner span:last-child').textContent = 'Order WhatsApp se bheja jayega. Payment delivery par (COD).';
+      document.querySelector('.trust-item').textContent = '💬 Order on WhatsApp';
+      document.getElementById('paySubmitBtn').textContent = 'Place order';
+    }
+    const CATEGORIES = [
+      'All',
+      'Ferments & Brines',
+      'Spices & Aromatics',
+      'Techniques',
+      'Grains & Legumes',
+      'Oils & Fats',
+      'Dairy & Cultured'
+    ];
+
+    const CURATED = [
+      {
+        term: 'Koji Rice Spores',
+        phonetic: '/KOH-jee/',
+        category: 'Ferments & Brines',
+        origin: 'Kyoto, Japan',
+        flavor: 'Sweet, umami, nutty',
+        pairings: 'Miso pastes, cured meats, roasted squash',
+        price: 1160,
+        unit: '200g pouch',
+        definition: 'Steamed rice inoculated with Aspergillus oryzae that produces enzymes to unlock savory umami and natural sweetness.',
+        note: 'Ideal for quick shio-koji marinades, homemade miso, or curing fish.',
+        tags: ['koji', 'umami', 'fermentation', 'enzyme']
+      },
+      {
+        term: 'Black Cardamom Pods',
+        phonetic: '/KAR-duh-muhm/',
+        category: 'Spices & Aromatics',
+        origin: 'Eastern Himalayas',
+        flavor: 'Camphorous, smoky, resinous',
+        pairings: 'Braised lamb, lentil dals, spiced rice',
+        price: 880,
+        unit: '100g jar',
+        definition: 'Large kiln-dried pods delivering deep campfire smoke and herbal warmth rather than sweet floral notes.',
+        note: 'Lightly crack pods in a mortar before simmering in broths or biryanis.',
+        tags: ['smoky', 'whole-spice', 'braising', 'himalayan']
+      },
+      {
+        term: 'Nixtamal Masa Flour',
+        phonetic: '/neesh-tah-mah-lee-zah-SYOHN/',
+        category: 'Grains & Legumes',
+        origin: 'Oaxaca, Mexico',
+        flavor: 'Earthy corn, pliant',
+        pairings: 'Tortillas, tamales, pozole, salsa macha',
+        price: 740,
+        unit: '1kg bag',
+        definition: 'Heritage corn treated with alkaline mineral water and stone-ground for aromatic tortillas and tamales.',
+        note: 'Hydrate gradually with warm water until dough feels like soft modeling clay.',
+        tags: ['masa', 'corn', 'nixtamal', 'heritage']
+      },
+      {
+        term: 'Cultured Ghee',
+        phonetic: '/GEE/',
+        category: 'Oils & Fats',
+        origin: 'South Asia',
+        flavor: 'Nutty, toasty, rich',
+        pairings: 'Flatbreads, khichdi, roasted roots',
+        price: 1440,
+        unit: '350ml glass',
+        definition: 'Slow-simmered clarified butter with toasted milk solids and high heat stability.',
+        note: 'Great for high-heat searing or finishing steamed grains and lentils.',
+        tags: ['ghee', 'high-heat', 'nutty', 'pantry']
+      },
+      {
+        term: 'Smoked Freekeh',
+        phonetic: '/FREE-kuh/',
+        category: 'Grains & Legumes',
+        origin: 'Levant',
+        flavor: 'Smoky, chewy, grassy',
+        pairings: 'Herbed yogurt, charred eggplant, chickpeas',
+        price: 840,
+        unit: '500g bag',
+        definition: 'Young green durum wheat roasted over flame while tender, offering a hearty chew and subtle smoke.',
+        note: 'Rinse well and simmer like rice or farro for grain bowls and soups.',
+        tags: ['freekeh', 'ancient-grain', 'smoky', 'levantine']
+      },
+      {
+        term: 'Strained Labneh Culture',
+        phonetic: '/LAB-nuh/',
+        category: 'Dairy & Cultured',
+        origin: 'Eastern Mediterranean',
+        flavor: 'Tangy, creamy, clean',
+        pairings: 'Za’atar, olive oil, flatbread, roasted tomatoes',
+        price: 700,
+        unit: '300g tub',
+        definition: 'Thick, velvety strained yogurt spread with bright lactic acidity.',
+        note: 'Swirl with olive oil, sea salt, and herbs for an instant mezze centerpiece.',
+        tags: ['labneh', 'cultured', 'tangy', 'spread']
+      },
+      {
+        term: 'Crimson Sumac',
+        phonetic: '/SOO-mak/',
+        category: 'Spices & Aromatics',
+        origin: 'Middle East',
+        flavor: 'Bright, lemony, astringent',
+        pairings: 'Sumac onions, grilled chicken, hummus',
+        price: 760,
+        unit: '120g tin',
+        definition: 'Ground burgundy berries offering clean citrus-like tang without extra liquid.',
+        note: 'Dust over finished dishes or salads to preserve vibrant acidity.',
+        tags: ['sumac', 'tart', 'finishing', 'levantine']
+      },
+      {
+        term: 'Cold-Smoke Culinary Kit',
+        phonetic: '/KOHLD-SMOHK/',
+        category: 'Techniques',
+        origin: 'Culinary Lab',
+        flavor: 'Woodsy, aromatic, subtle',
+        pairings: 'Sea salt, butter, cheese, cocktails',
+        price: 2320,
+        unit: '1 kit',
+        definition: 'Precision infusion guide and botanical wood-chip blend for imparting smoke aroma without cooking.',
+        note: 'Start with 10–15 minute intervals and taste before extending smoke time.',
+        tags: ['technique', 'smoking', 'aroma', 'kit']
+      }
+    ];
+
+    const PREFIXES = ['Artisanal', 'Wild', 'Roasted', 'Heritage', 'Charred', 'Small-Batch', 'Toasted', 'Cultured', 'Sun-Cured', 'Infused'];
+    const BASES = {
+      'Ferments & Brines': ['Garum', 'Shrub', 'Kimchi Brine', 'White Miso', 'Cured Lemon', 'Kvass', 'Tepache'],
+      'Spices & Aromatics': ['Long Pepper', 'Ajwain', 'Mahlab', 'Star Anise', 'Sichuan Pepper', 'Galangal', 'Saffron'],
+      'Techniques': ['Confit Guide', 'Emulsion Set', 'Clarification Kit', 'Dry-Age Salt', 'Deglaze Jus', 'Poach Infuser'],
+      'Grains & Legumes': ['Beluga Lentils', 'Farro Piccolo', 'Red Teff', 'Mung Beans', 'Sorghum', 'Buckwheat'],
+      'Oils & Fats': ['Pumpkin Seed Oil', 'Duck Fat', 'Chili Crisp', 'Walnut Oil', 'Beef Tallow', 'Pistachio Oil'],
+      'Dairy & Cultured': ['Kefir Grains', 'Fresh Burrata', 'Crème Fraîche', 'Paneer Press', 'Whey Ricotta', 'Clotted Cream']
+    };
+    const ORIGINS = ['Oaxaca', 'Kyoto', 'Lyon', 'Iberia', 'Kerala', 'Cappadocia', 'Andes', 'Nordic Coast', 'Sichuan', 'Sicily'];
+    const FLAVORS = ['Savory, deeply aromatic', 'Bright, tangy, lingering', 'Earthy, toasty, balanced', 'Silky, rich, subtly sweet', 'Peppery, warming, brisk'];
+    const PAIRINGS = ['Citrus zest, toasted nuts, sea salt', 'Charred greens, alliums, crusty bread', 'Warm broths, roasted roots, herbs', 'Aged cheeses, pickled fruit, grains'];
+
+    function svgLogoForCategory(category, index = 0) {
+      const palettes = {
+        'Ferments & Brines': { bg: '#fff1e6', stroke: '#c2410c', fill: '#fdba74' },
+        'Spices & Aromatics': { bg: '#fef3c7', stroke: '#b45309', fill: '#fcd34d' },
+        'Techniques': { bg: '#dcfce7', stroke: '#15803d', fill: '#86efac' },
+        'Grains & Legumes': { bg: '#fef9c3', stroke: '#a16207', fill: '#fde047' },
+        'Oils & Fats': { bg: '#ffedd5', stroke: '#9a3412', fill: '#fb923c' },
+        'Dairy & Cultured': { bg: '#eff6ff', stroke: '#1d4ed8', fill: '#93c5fd' }
+      };
+      const p = palettes[category] || palettes['Ferments & Brines'];
+      const variant = index % 4;
+      if (variant === 0) {
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="6" width="14" height="15" rx="4" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1.8"/><path d="M8 6V4h8v2M8 13h8" stroke="${p.stroke}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+      }
+      if (variant === 1) {
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1.8"/><path d="M12 6V3m4.5 2.5L18 4M7.5 5.5 6 4" stroke="${p.stroke}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+      }
+      if (variant === 2) {
+        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3c4.5 4.5 6 8 6 11a6 6 0 1 1-12 0c0-3 1.5-6.5 6-11Z" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+      }
+      return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M6 12a6 6 0 0 0 12 0H6Z" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-1.5 1-2.5 1-4M14 8c0-1.5 1-2.5 1-4" stroke="${p.stroke}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    }
+
+    function makeEntry(idx) {
+      if (idx < CURATED.length) {
+        const c = CURATED[idx];
+        return {
+          id: idx + 1,
+          ...c,
+          logoSvg: svgLogoForCategory(c.category, idx)
+        };
+      }
+      const cat = CATEGORIES[1 + (idx % (CATEGORIES.length - 1))];
+      const pool = BASES[cat];
+      const base = pool[idx % pool.length];
+      const prefix = PREFIXES[Math.floor(idx / pool.length) % PREFIXES.length];
+      const term = idx % 4 === 0 ? `${prefix} ${base} #${idx + 1}` : `${prefix} ${base}`;
+      const origin = ORIGINS[(idx * 3) % ORIGINS.length];
+      const price = Math.round((7.5 + ((idx * 2.35) % 24.5)) * 16) * 5;
+      const slug = cat.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+      return {
+        id: idx + 1,
+        term,
+        phonetic: `/${term.toLowerCase().replace(/[^a-z]+/g, '-')}/`,
+        category: cat,
+        origin,
+        flavor: FLAVORS[(idx * 5) % FLAVORS.length],
+        pairings: PAIRINGS[(idx * 7) % PAIRINGS.length],
+        price,
+        unit: idx % 2 === 0 ? '250g pack' : '180ml jar',
+        definition: `Infinite glossary entry #${idx + 1}: ${term} from ${origin}, crafted for layered aroma, texture balance, and pantry versatility.`,
+        note: `Pair with bright acid or toasted aromatics to bring out the best in ${term}.`,
+        tags: [slug, origin.toLowerCase().replace(/\s+/g, '-'), 'infinite-item'],
+        logoSvg: svgLogoForCategory(cat, idx)
+      };
+    }
+
+    const state = {
+      entries: [],
+      nextIdx: 0,
+      batch: 24,
+      category: 'All',
+      search: '',
+      autoInfinite: true,
+      cart: [],
+      paymentMethod: 'cod',
+      activeDetailItem: null,
+      instantBuyItem: null
+    };
+
+    const gridEl = document.getElementById('glossaryGrid');
+    const chipsEl = document.getElementById('categoryChips');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearch');
+    const statsTextEl = document.getElementById('statsText');
+    const statusTextEl = document.getElementById('statusText');
+    const autoInfiniteToggle = document.getElementById('autoInfiniteToggle');
+    const cartCountEl = document.getElementById('cartCount');
+    const cartBodyEl = document.getElementById('cartBody');
+    const subTotalTextEl = document.getElementById('subTotalText');
+    const adjTextEl = document.getElementById('adjText');
+    const grandTotalTextEl = document.getElementById('grandTotalText');
+    const toastWrap = document.getElementById('toastWrap');
+
+    function showToast(msg) {
+      const div = document.createElement('div');
+      div.className = 'toast';
+      div.textContent = msg;
+      toastWrap.appendChild(div);
+      setTimeout(() => div.remove(), 2600);
+    }
+
+    function appendBatch(n = state.batch) {
+      for (let i = 0; i < n; i++) {
+        state.entries.push(makeEntry(state.nextIdx));
+        state.nextIdx += 1;
+      }
+      renderGrid();
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return state.entries.filter((item) => {
+        const catOk = state.category === 'All' || item.category === state.category;
+        if (!catOk) return false;
+        if (!q) return true;
+        return (
+          item.term.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.origin.toLowerCase().includes(q) ||
+          item.flavor.toLowerCase().includes(q) ||
+          item.tags.some((t) => t.toLowerCase().includes(q))
+        );
+      });
+    }
+
+    function renderChips() {
+      chipsEl.innerHTML = '';
+      for (const cat of CATEGORIES) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `chip${state.category === cat ? ' active' : ''}`;
+        btn.textContent = cat;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(state.category === cat));
+        btn.addEventListener('click', () => {
+          state.category = cat;
+          renderGrid();
+          if (getFiltered().length < 6) appendBatch(18);
+        });
+        chipsEl.appendChild(btn);
+      }
+    }
+
+    function pillClass(cat) {
+      if (cat === 'Techniques') return 'cat-pill sage';
+      if (cat === 'Spices & Aromatics') return 'cat-pill gold';
+      return 'cat-pill';
+    }
+
+    function renderGrid() {
+      renderChips();
+      clearSearchBtn.classList.toggle('visible', state.search.length > 0);
+      const list = getFiltered();
+      statsTextEl.textContent = `${state.entries.length} generated · ${list.length} matching`;
+      gridEl.innerHTML = '';
+
+      if (list.length === 0) {
+        gridEl.innerHTML = `
+          <div class="empty-state">
+            <h3 style="font-family: var(--font-display); margin-bottom: 8px;">No matches in first ${state.entries.length} items</h3>
+            <p style="color: var(--ink-muted); margin-bottom: 14px;">Generate more infinite entries or reset filters.</p>
+            <button class="btn btn-primary" id="moreEmptyBtn" type="button">Generate +48 Items</button>
+          </div>
+        `;
+        document.getElementById('moreEmptyBtn')?.addEventListener('click', () => appendBatch(48));
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      list.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.style.animationDelay = `${Math.min((idx % 12) * 35, 350)}ms`;
+
+        card.innerHTML = `
+          <div>
+            <div class="card-head">
+              <div class="logo-badge-wrap">
+                <div class="item-logo" aria-hidden="true">${item.logoSvg}</div>
+                <div>
+                  <span class="${pillClass(item.category)}">${item.category}</span>
+                  <div class="card-meta">#${String(item.id).padStart(3, '0')} · ${item.origin}</div>
+                </div>
+              </div>
+              <div class="price-tag">₹${item.price.toFixed(2)} <span class="price-unit">/ ${item.unit}</span></div>
+            </div>
+
+            <h3 class="card-title" data-open="${item.id}">${item.term}</h3>
+            <div class="card-meta">${item.phonetic} · ${item.flavor}</div>
+            <p class="card-def">${item.definition}</p>
+          </div>
+
+          <div>
+            <div class="tags" style="margin-bottom: 12px;">
+              ${item.tags.map((t) => `<span class="tag">#${t}</span>`).join('')}
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm add-btn" data-id="${item.id}" type="button">+ Add to Cart</button>
+              <button class="btn btn-sm inspect-btn" data-id="${item.id}" type="button">Details</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.card-title').addEventListener('click', () => openDetail(item));
+        card.querySelector('.inspect-btn').addEventListener('click', () => openDetail(item));
+        card.querySelector('.add-btn').addEventListener('click', () => addToCart(item));
+        frag.appendChild(card);
+      });
+
+      gridEl.appendChild(frag);
+      statusTextEl.textContent = state.autoInfinite
+        ? `Infinite stream active (${state.entries.length} entries loaded).`
+        : `Infinite scroll paused (${state.entries.length} entries loaded).`;
+    }
+
+    // Cart logic
+    function getPurchaseMode() {
+      return document.querySelector('input[name="purchaseMode"]:checked')?.value || 'one-time';
+    }
+
+    function addToCart(item, qty = 1) {
+      const existing = state.cart.find((c) => c.id === item.id);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ ...item, qty });
+      }
+      cartCountEl.classList.remove('bump');
+      void cartCountEl.offsetWidth;
+      cartCountEl.classList.add('bump');
+      renderCart();
+      showToast(`Added "${item.term}" to cart`);
+    }
+
+    function updateQty(id, delta) {
+      const row = state.cart.find((c) => c.id === id);
+      if (!row) return;
+      row.qty += delta;
+      if (row.qty <= 0) {
+        state.cart = state.cart.filter((c) => c.id !== id);
+      }
+      renderCart();
+    }
+
+    function computeTotals(itemsOverride = null) {
+      const items = itemsOverride || state.cart;
+      const sub = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const mode = getPurchaseMode();
+      let adj = 0;
+      if (mode === 'subscription') {
+        adj = -(sub * 0.1);
+      } else {
+        adj = sub * 0.05;
+      }
+      const total = Math.max(0, sub + adj);
+      return { sub, adj, total, mode };
+    }
+
+    function renderCart() {
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      cartCountEl.textContent = String(totalQty);
+
+      if (state.cart.length === 0) {
+        cartBodyEl.innerHTML = `
+          <div style="text-align: center; padding: 40px 14px; color: var(--ink-muted);">
+            <p style="font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 6px;">Your cart is empty</p>
+            <p style="font-size: 0.86rem;">Add any glossary pantry item, spice, ferment, or kit to begin.</p>
+          </div>
+        `;
+      } else {
+        cartBodyEl.innerHTML = state.cart
+          .map(
+            (i) => `
+          <div class="cart-item">
+            <div class="item-logo" style="width: 38px; height: 38px;">${i.logoSvg}</div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${i.term}</div>
+              <div style="font-size: 0.78rem; color: var(--ink-muted);">₹${i.price.toFixed(2)} each · ${i.unit}</div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" data-act="dec" data-id="${i.id}" type="button">−</button>
+              <span style="font-size: 0.85rem; font-weight: 700;">${i.qty}</span>
+              <button class="qty-btn" data-act="inc" data-id="${i.id}" type="button">+</button>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+
+        cartBodyEl.querySelectorAll('.qty-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.id);
+            updateQty(id, btn.dataset.act === 'inc' ? 1 : -1);
+          });
+        });
+      }
+
+      const { sub, adj, total, mode } = computeTotals();
+      subTotalTextEl.textContent = `₹${sub.toFixed(2)}`;
+      adjTextEl.textContent =
+        mode === 'subscription' ? `-₹${Math.abs(adj).toFixed(2)} (10% Sub Discount)` : `+₹${adj.toFixed(2)} (Est. Tax)`;
+      grandTotalTextEl.textContent = `₹${total.toFixed(2)}`;
+    }
+
+    // Detail modal
+    const detailBackdrop = document.getElementById('detailBackdrop');
+    function openDetail(item) {
+      state.activeDetailItem = item;
+      document.getElementById('detailLogo').innerHTML = item.logoSvg;
+      const catEl = document.getElementById('detailCat');
+      catEl.className = pillClass(item.category);
+      catEl.textContent = item.category;
+      document.getElementById('detailId').textContent = `Entry #${String(item.id).padStart(4, '0')}`;
+      document.getElementById('detailTitle').textContent = item.term;
+      document.getElementById('detailPhonetic').textContent = `${item.phonetic} · ${item.origin}`;
+      document.getElementById('detailDef').textContent = item.definition;
+      document.getElementById('detailOrigin').textContent = item.origin;
+      document.getElementById('detailFlavor').textContent = item.flavor;
+      document.getElementById('detailPairings').textContent = item.pairings;
+      document.getElementById('detailPrice').textContent = `₹${item.price.toFixed(2)} / ${item.unit}`;
+      document.getElementById('detailNote').textContent = `Chef Note: ${item.note}`;
+      document.getElementById('detailTags').innerHTML = item.tags.map((t) => `<span class="tag">#${t}</span>`).join('');
+      detailBackdrop.classList.add('open');
+    }
+
+    // Checkout & Security validation
+    const checkoutBackdrop = document.getElementById('checkoutBackdrop');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const receiptContainer = document.getElementById('receiptContainer');
+    const checkoutError = document.getElementById('checkoutError');
+
+    function luhnCheck(numStr) {
+      const digits = numStr.replace(/\D/g, '');
+      if (digits.length < 13 || digits.length > 19) return false;
+      let sum = 0;
+      let alt = false;
+      for (let i = digits.length - 1; i >= 0; i--) {
+        let d = Number(digits[i]);
+        if (alt) {
+          d *= 2;
+          if (d > 9) d -= 9;
+        }
+        sum += d;
+        alt = !alt;
+      }
+      return sum % 10 === 0;
+    }
+
+    function openCheckout(singleItem = null) {
+      state.instantBuyItem = singleItem;
+      const list = singleItem ? [{ ...singleItem, qty: 1 }] : state.cart;
+      if (list.length === 0) {
+        showToast('Add an item first before checking out.');
+        return;
+      }
+      const { total, mode } = computeTotals(list);
+      const count = list.reduce((s, x) => s + x.qty, 0);
+      document.getElementById('checkoutSummaryLine').textContent =
+        `${count} item(s) · Mode: ${mode.toUpperCase()} · Total: ₹${total.toFixed(2)}`;
+      document.getElementById('giftNoteField').style.display = mode === 'gift' ? 'block' : 'none';
+      receiptContainer.style.display = 'none';
+      receiptContainer.innerHTML = '';
+      checkoutForm.style.display = 'block';
+      checkoutError.textContent = '';
+      checkoutBackdrop.classList.add('open');
+    }
+
+    document.querySelectorAll('.pay-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.pay-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.paymentMethod = tab.dataset.method;
+        ['upi', 'card', 'netbanking', 'wallet', 'cod'].forEach((m) => {
+          document.getElementById(`panel-${m}`).style.display = m === state.paymentMethod ? 'block' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('cardNumber')?.addEventListener('input', (e) => {
+      const clean = e.target.value.replace(/\D/g, '').slice(0, 19);
+      e.target.value = clean.replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    document.getElementById('cardExpiry')?.addEventListener('input', (e) => {
+      const clean = e.target.value.replace(/\D/g, '').slice(0, 4);
+      e.target.value = clean.length > 2 ? `${clean.slice(0, 2)}/${clean.slice(2)}` : clean;
+    });
+
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      checkoutError.textContent = '';
+
+      const name = document.getElementById('custName').value.trim();
+      const email = document.getElementById('custEmail').value.trim();
+      if (name.length < 2) {
+        checkoutError.textContent = 'Please enter your full name.';
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        checkoutError.textContent = 'Please enter a valid email address.';
+        return;
+      }
+
+      let methodDetail = '';
+      if (state.paymentMethod === 'upi') {
+        const upi = document.getElementById('upiId').value.trim();
+        if (!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(upi)) {
+          checkoutError.textContent = 'Enter a valid UPI ID (example: name@okicici).';
+          return;
+        }
+        methodDetail = `UPI (${upi})`;
+      } else if (state.paymentMethod === 'card') {
+        const rawCard = document.getElementById('cardNumber').value.replace(/\s/g, '');
+        const exp = document.getElementById('cardExpiry').value.trim();
+        const cvv = document.getElementById('cardCvv').value.trim();
+        if (!luhnCheck(rawCard)) {
+          checkoutError.textContent = 'Enter a valid card number (passes checksum check).';
+          return;
+        }
+        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)) {
+          checkoutError.textContent = 'Enter valid expiry as MM/YY.';
+          return;
+        }
+        if (!/^\d{3,4}$/.test(cvv)) {
+          checkoutError.textContent = 'Enter a 3 or 4 digit CVV.';
+          return;
+        }
+        methodDetail = `Card ending •••• ${rawCard.slice(-4)}`;
+      } else if (state.paymentMethod === 'netbanking') {
+        const bank = document.getElementById('bankSelect').value;
+        if (!bank) {
+          checkoutError.textContent = 'Please select your bank.';
+          return;
+        }
+        methodDetail = `Net Banking (${bank})`;
+      } else if (state.paymentMethod === 'wallet') {
+        const wal = document.getElementById('walletSelect').value;
+        if (!wal) {
+          checkoutError.textContent = 'Please select a digital wallet.';
+          return;
+        }
+        methodDetail = `Wallet (${wal})`;
+      } else if (state.paymentMethod === 'cod') {
+        const addr = document.getElementById('codAddress').value.trim();
+        if (addr.length < 8) {
+          checkoutError.textContent = 'Please enter a complete delivery address for COD.';
+          return;
+        }
+        methodDetail = `Cash on Delivery (${addr})`;
+      }
+
+      const items = state.instantBuyItem ? [{ ...state.instantBuyItem, qty: 1 }] : state.cart;
+      const { total, mode } = computeTotals(items);
+      const orderRef = `PP-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+
+      checkoutForm.style.display = 'none';
+      receiptContainer.style.display = 'block';
+      receiptContainer.innerHTML = `
+        <div class="receipt-box">
+          <div style="font-weight: 700; font-size: 1rem; margin-bottom: 6px;">Demo only: this order was not sent</div>
+          <div><strong>Order ID:</strong> ${orderRef}</div>
+          <div><strong>Customer:</strong> ${name} (${email})</div>
+          <div><strong>Purchase Option:</strong> ${mode}</div>
+          <div><strong>Payment Method:</strong> ${methodDetail}</div>
+          <div><strong>Amount:</strong> ₹${total.toFixed(2)}</div>
+          <p style="margin-top: 8px; font-size: 0.78rem;">
+            Nothing was charged and nothing will be delivered.
+          </p>
+        </div>
+      `;
+
+      if (WHATSAPP) {
+        const text = [`Naya order ${orderRef}`, ...items.map((i) => `${i.term} x ${i.qty} = ₹${(i.price * i.qty).toFixed(2)}`),
+          `Total: ₹${total.toFixed(2)} (${mode})`, `Naam: ${name}`, `Email: ${email}`, `Address: ${document.getElementById('codAddress').value.trim()}`].join('\n');
+        receiptContainer.innerHTML = `<div class="receipt-box"><div style="font-weight:700">Aakhri step: order WhatsApp par bhejein</div>
+          <p>Total: ₹${total.toFixed(2)}</p><a class="btn btn-sage" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}">WhatsApp par bhejein</a></div>`;
+      }
+
+      if (!state.instantBuyItem) {
+        state.cart = [];
+        renderCart();
+      }
+      showToast(WHATSAPP ? 'WhatsApp button dabayein' : `Demo order ${orderRef} finished`);
+    });
+
+    // Wire UI events
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      renderCart();
+      document.getElementById('cartBackdrop').classList.add('open');
+    });
+    document.getElementById('closeCartBtn').addEventListener('click', () => {
+      document.getElementById('cartBackdrop').classList.remove('open');
+    });
+    document.getElementById('cartBackdrop').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+    });
+
+    document.querySelectorAll('input[name="purchaseMode"]').forEach((r) => {
+      r.addEventListener('change', renderCart);
+    });
+
+    document.getElementById('clearCartBtn').addEventListener('click', () => {
+      state.cart = [];
+      renderCart();
+      showToast('Cart cleared');
+    });
+
+    document.getElementById('openCheckoutBtn').addEventListener('click', () => {
+      document.getElementById('cartBackdrop').classList.remove('open');
+      openCheckout(null);
+    });
+
+    document.getElementById('closeDetailBtn').addEventListener('click', () => detailBackdrop.classList.remove('open'));
+    detailBackdrop.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+    });
+
+    document.getElementById('detailAddBtn').addEventListener('click', () => {
+      if (state.activeDetailItem) addToCart(state.activeDetailItem);
+    });
+    document.getElementById('detailBuyNowBtn').addEventListener('click', () => {
+      if (state.activeDetailItem) {
+        const chosen = state.activeDetailItem;
+        detailBackdrop.classList.remove('open');
+        openCheckout(chosen);
+      }
+    });
+
+    document.getElementById('closeCheckoutBtn').addEventListener('click', () => checkoutBackdrop.classList.remove('open'));
+    checkoutBackdrop.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      state.search = '';
+      searchInput.value = '';
+      renderGrid();
+    });
+
+    document.getElementById('loadMoreBtn').addEventListener('click', () => appendBatch(24));
+    autoInfiniteToggle.addEventListener('change', (e) => {
+      state.autoInfinite = e.target.checked;
+      renderGrid();
+    });
+
+    document.getElementById('randomBtn').addEventListener('click', () => {
+      const idx = Math.floor(Math.random() * Math.max(state.entries.length, 96));
+      while (state.entries.length <= idx) appendBatch(24);
+      openDetail(state.entries[idx]);
+    });
+
+    document.getElementById('homeReset').addEventListener('click', (e) => {
+      e.preventDefault();
+      state.category = 'All';
+      state.search = '';
+      searchInput.value = '';
+      renderGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && state.autoInfinite) {
+          appendBatch(24);
+        }
+      },
+      { rootMargin: '280px' }
+    );
+    observer.observe(document.getElementById('scrollSentinel'));
+
+    // Init
+    appendBatch(24);
+    renderCart();
+  </script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="pay.js"></script>
+</body>
+</html>

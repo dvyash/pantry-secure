@@ -3,6 +3,6 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
-  "d1_databases": [{ "binding": "DB", "database_name": "pantry-db", "database_id": "YAHAN_APNA_DATABASE_ID" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "pantry-db", "database_id": "ee084385-a6f8-4cfc-96ef-014fa943f5d1" }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }]
 }

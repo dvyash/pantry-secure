@@ -1,0 +1,1 @@
+CREATE TABLE orders (id TEXT PRIMARY KEY, amount INTEGER NOT NULL, items TEXT NOT NULL, customer TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'created', payment_id TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
